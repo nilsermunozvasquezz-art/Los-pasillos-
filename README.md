@@ -16,6 +16,7 @@ Abre `index.html` en cualquier navegador (no requiere instalación).
 ## Características
 
 - Varios **pisos** temáticos (El Complejo, La Biblioteca, La Enfermería) con habitaciones y un monstruo por piso
+- **Personajes dibujados como figuras cenitales**: cuerpo orientado hacia donde miran, hombros, cabeza clara, el arma por delante y balanceo al caminar
 - **3 compas** (Nico, Rulo y Checo) que te siguen y disparan solos, con **barra de vida** encima: aguantan **2 zarpazos** del monstruo y al segundo se los lleva **en tu lugar**. Heridos cojean y disparan más lento; se curan solos si el monstruo anda lejos (+2,2 %/s) y +40 % al bajar de piso. El que cae no vuelve
 - **Comportamiento de escuadrón**: con calma, uno se adelanta a **revisar** un rincón cercano y vuelve a la formación, los dos trayectos **a paso normal**. Si uno **ve al monstruo y dispara**, si el monstruo hiere a alguno, o si **el monstruo te persigue a ti**, **los tres corren a ayudar**; cuando se aleja, todos regresan contigo
 - **Embestida**: de vez en cuando (no más de una cada ~1-1,5 min, y nunca al empezar el piso) el monstruo se olvida de ti y **va expresamente a por un compa**, avisando en pantalla. Mientras embiste, los disparos le frenan menos, así que hay que reaccionar rápido
@@ -38,7 +39,7 @@ Abre `index.html` en cualquier navegador (no requiere instalación).
 - **Sala de control** en una esquina de cada piso: su consola de **cámaras** marca en el minimapa dónde están las llaves que faltan, el generador y el ascensor (20 s) y localiza al monstruo (8 s). Reutilizable cada 25 s — no dibuja los pasillos, solo los objetivos
 - **Ascensor** para bajar de piso, con cinemática dentro de la cabina
 - **Mobiliario** según el escenario: cajas en el complejo, mesas en la biblioteca, camillas en la enfermería
-- Suelos con **texturas reales** generadas con Higgsfield e incrustadas en el propio archivo: hormigón sucio, tablones de madera envejecida y baldosa de hospital. Cada una cubre el mapa entero (21x21 casillas), así que **no se repite ni una vez**; encima lleva manchas procedurales distintas en cada partida. Muros con texturas continuas
+- Suelos con **texturas reales** generadas con Higgsfield e incrustadas en el propio archivo: hormigón sucio, tablones de madera envejecida y baldosa de hospital. Cada una cubre el mapa entero (21x21 casillas), así que **no se repite ni una vez**; encima lleva manchas procedurales distintas en cada partida. **Muros con textura real** a juego: bloque de hormigón con moho, panel de madera y azulejo de hospital
 - Laberinto generado al azar; linterna direccional (cono 110°) con parpadeos y apagones
 - **La luz atrae al monstruo**: apágala para pasar desapercibido · pilas, armarios, trampas
 - Ítems: llave maestra (+2), señuelos, botas (correr), radar (ubica al monstruo 3 s), mapa del piso (dibuja los pasillos en el minimapa)
