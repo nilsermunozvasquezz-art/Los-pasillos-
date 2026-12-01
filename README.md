@@ -38,7 +38,7 @@ Abre `index.html` en cualquier navegador (no requiere instalación).
 - **Sala de control** en una esquina de cada piso: su consola de **cámaras** marca en el minimapa dónde están las llaves que faltan, el generador y el ascensor (20 s) y localiza al monstruo (8 s). Reutilizable cada 25 s — no dibuja los pasillos, solo los objetivos
 - **Ascensor** para bajar de piso, con cinemática dentro de la cabina
 - **Mobiliario** según el escenario: cajas en el complejo, mesas en la biblioteca, camillas en la enfermería
-- Suelos y muros con **texturas continuas** (hormigón, tablones de madera, baldosas)
+- Suelos con **texturas reales** generadas con Higgsfield e incrustadas en el propio archivo: hormigón sucio, tablones de madera envejecida y baldosa de hospital. Cada una cubre el mapa entero (21x21 casillas), así que **no se repite ni una vez**; encima lleva manchas procedurales distintas en cada partida. Muros con texturas continuas
 - Laberinto generado al azar; linterna direccional (cono 110°) con parpadeos y apagones
 - **La luz atrae al monstruo**: apágala para pasar desapercibido · pilas, armarios, trampas
 - Ítems: llave maestra (+2), señuelos, botas (correr), radar (ubica al monstruo 3 s), mapa del piso (dibuja los pasillos en el minimapa)
