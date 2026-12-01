@@ -18,6 +18,7 @@ Abre `index.html` en cualquier navegador (no requiere instalación).
 - **Pantalla de inicio con ilustración**: un pasillo del complejo con su lámpara parpadeando al fondo y dos ojos rojos en la oscuridad
 
 
+- **El monstruo** es una criatura de cuatro patas largas y articuladas con garras, lomo con crestas, respiración y fauces que se abren cuando te persigue
 - Varios **pisos** temáticos (El Complejo, La Biblioteca, La Enfermería) con habitaciones y un monstruo por piso
 - **Personajes dibujados como figuras cenitales**: cuerpo orientado hacia donde miran, hombros, cabeza clara, el arma por delante y balanceo al caminar
 - **3 compas** (Nico, Rulo y Checo) que te siguen y disparan solos, con **barra de vida** encima: aguantan **2 zarpazos** del monstruo y al segundo se los lleva **en tu lugar**. Heridos cojean y disparan más lento; se curan solos si el monstruo anda lejos (+2,2 %/s) y +40 % al bajar de piso. El que cae no vuelve
@@ -25,6 +26,7 @@ Abre `index.html` en cualquier navegador (no requiere instalación).
 - **Embestida**: de vez en cuando (no más de una cada ~1-1,5 min, y nunca al empezar el piso) el monstruo se olvida de ti y **va expresamente a por un compa**, avisando en pantalla. Mientras embiste, los disparos le frenan menos, así que hay que reaccionar rápido
 - **Órdenes al escuadrón** (`C` o el botón COMPAS): alterna entre **CONMIGO** y **CUBRIENDO**, que los deja aguantando el punto donde estabas; ahí solo acuden a un aviso si cae a menos de 170 px
 - **Carácter propio**: Nico se adelanta y explora, Rulo se queda atrás y dispara de lejos, Checo apunta mejor (245 px de alcance y más cadencia)
+- **Voces**: los compas **hablan de verdad** con la voz del navegador, cada uno con su tono, metidos por una radio con su clic y su estática. No pesa ni un byte y se apaga bajando el volumen de efectos
 - **Hablan**: bocadillos cortos — "¡a tu espalda!", "casi sin pila", "voy a echar un ojo", "¡ayuda!"
 - **Compa derribado**: cuando el monstruo lo deja sin vida y no se lo lleva, queda **malherido en el suelo** sangrando; tienes **20 s** para llegar y levantarlo (**E**). Si el monstruo lo alcanza antes, se lo lleva
 - **Eventos de piso** (45 % de las veces): **inundado**, **apagón total** (sin focos hasta el generador) o **niebla** (conos al 62 %)
