@@ -18,7 +18,7 @@ Abre `index.html` en cualquier navegador (no requiere instalación).
 - **Pantalla de inicio con ilustración**: un pasillo del complejo con su lámpara parpadeando al fondo y dos ojos rojos en la oscuridad
 
 
-- **El monstruo** es una criatura de cuatro patas largas y articuladas con garras, lomo con crestas, respiración y fauces que se abren cuando te persigue
+- **El monstruo** es un sprite generado con Higgsfield: una criatura demacrada vista desde arriba, con la columna marcada, cuatro miembros largos de dedos huesudos y manchas de sangre. Encara hacia donde avanza, respira, se impulsa al correr y lleva los ojos rojos encendidos por encima para que se vean en la oscuridad
 - Varios **pisos** temáticos (El Complejo, La Biblioteca, La Enfermería) con habitaciones y un monstruo por piso
 - **Personajes dibujados como figuras cenitales**: cuerpo orientado hacia donde miran, hombros, cabeza clara, el arma por delante y balanceo al caminar
 - **3 compas** (Nico, Rulo y Checo) que te siguen y disparan solos, con **barra de vida** encima: aguantan **2 zarpazos** del monstruo y al segundo se los lleva **en tu lugar**. Heridos cojean y disparan más lento; se curan solos si el monstruo anda lejos (+2,2 %/s) y +40 % al bajar de piso. El que cae no vuelve
