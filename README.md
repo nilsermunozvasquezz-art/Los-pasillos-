@@ -15,6 +15,9 @@ Abre `index.html` en cualquier navegador (no requiere instalación).
 
 ## Características
 
+- **Pantalla de inicio con ilustración**: un pasillo del complejo con su lámpara parpadeando al fondo y dos ojos rojos en la oscuridad
+
+
 - Varios **pisos** temáticos (El Complejo, La Biblioteca, La Enfermería) con habitaciones y un monstruo por piso
 - **Personajes dibujados como figuras cenitales**: cuerpo orientado hacia donde miran, hombros, cabeza clara, el arma por delante y balanceo al caminar
 - **3 compas** (Nico, Rulo y Checo) que te siguen y disparan solos, con **barra de vida** encima: aguantan **2 zarpazos** del monstruo y al segundo se los lleva **en tu lugar**. Heridos cojean y disparan más lento; se curan solos si el monstruo anda lejos (+2,2 %/s) y +40 % al bajar de piso. El que cae no vuelve
