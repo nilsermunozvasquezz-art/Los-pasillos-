@@ -415,35 +415,77 @@
   let compas = [], bullets = [], ammoPickups = [], minis = [], salpicaduras = [];
   const N_MINIS = 2, MINI_R = 8, MINI_VISTA = 210, MINI_RADIO = 54;   // los que revientan
   let squadAlerta = 0, squadPos = null, exploraAt = 0, embestidaAt = 0, zarpazoCompaAt = 0;
-  // ---- Voces del escuadrón. Usa la voz del navegador (no pesa nada) y la mete por
-  // una "radio": clic de apertura, estática y clic de cierre, cada uno con su tono.
-  let vozOK = ("speechSynthesis" in window), voces = [];
+  // ---- Voces del escuadrón ----------------------------------------------------
+  // Dos vías: la voz del navegador (si el móvil la deja) y, si no, una voz de radio
+  // sintetizada aquí, que siempre suena. Las dos salen por el altavoz del compa.
+  let vozOK = ("speechSynthesis" in window), voces = [], vozLista = false, vozProbada = false;
   function cargaVoces() { try { voces = speechSynthesis.getVoices() || []; } catch (e) { voces = []; } }
   if (vozOK) { cargaVoces(); try { speechSynthesis.onvoiceschanged = cargaVoces; } catch (e) {} }
-  function vozDe(c) {                                        // la mejor voz en español que haya
+
+  // Chrome en móvil solo deja hablar si la PRIMERA vez ocurre dentro de un toque del
+  // usuario. Esto se llama al pulsar ENTRAR y deja el motor desbloqueado para la partida.
+  function despiertaVoz() {
+    if (!vozOK || vozLista) return;
+    try {
+      cargaVoces();
+      const u = new SpeechSynthesisUtterance(" ");
+      u.volume = 0.01; u.rate = 2;
+      u.onstart = () => { vozLista = true; vozProbada = true; };
+      u.onerror = () => { vozProbada = true; };
+      speechSynthesis.speak(u);
+      setTimeout(() => { vozProbada = true; }, 1200);     // si no arrancó, tiramos de la radio
+    } catch (e) { vozProbada = true; }
+  }
+
+  function vozDe(c) {
     if (!voces.length) cargaVoces();
     const es = voces.filter(v => /^es/i.test(v.lang));
     const pool = es.length ? es : voces;
     return pool.length ? pool[c.slot % pool.length] : null;
   }
-  function radioClic(pan, abre) {                            // el "kssh" de apretar el pulsador
-    noise(0.035, abre ? 0.11 : 0.085, "highpass", 2600, pan);
-    setTimeout(() => noise(abre ? 0.05 : 0.09, 0.045, "bandpass", 1500, pan), 20);
+  function radioClic(pan, abre) {                          // el "kssh" del pulsador
+    noise(0.035, abre ? 0.13 : 0.1, "highpass", 2600, pan);
+    setTimeout(() => noise(abre ? 0.05 : 0.09, 0.05, "bandpass", 1500, pan), 20);
+  }
+  // Voz de radio hecha a mano: una sílaba por golpe, filtrada como un walkie
+  function vozRadio(c, txt, pan) {
+    if (!actx) return;
+    const silabas = Math.max(2, Math.min(9, Math.round(txt.replace(/[^a-záéíóúñü ]/gi, "").length / 2.6)));
+    const base = c.rol === "miedoso" ? 235 : c.rol === "tirador" ? 112 : 168;   // bien separados: se distinguen
+    for (let i = 0; i < silabas; i++) {
+      const t0 = i * (105 + Math.random() * 45);
+      const f = base * (0.93 + Math.random() * 0.17);   // poca variacion: manda el caracter, no el azar
+      const dur = 0.055 + Math.random() * 0.05;
+      setTimeout(() => {
+        tono(f, f * (0.78 + Math.random() * 0.3), dur, "sawtooth", 0.1, pan);     // la cuerda vocal
+        tono(f * 2.6, f * 2.2, dur * 0.8, "square", 0.035, pan);                  // el formante agudo
+        noise(dur * 0.9, 0.03, "bandpass", 1500 + Math.random() * 900, pan);      // el aire de la radio
+      }, t0);
+    }
+    return silabas * 130;
   }
   function hablaVoz(c, txt) {
     const pan = Math.max(-1, Math.min(1, (c.x - player.x) / 300));
+    if (!settings || settings.sfx <= 0.02) return;
     radioClic(pan, true);
-    if (!vozOK || !settings || settings.sfx <= 0.02) return;
-    try {
-      speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(txt);
-      const v = vozDe(c); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = "es-ES";
-      u.rate = 1.12 + c.slot * 0.05;                         // cada compa con su timbre
-      u.pitch = c.rol === "miedoso" ? 1.25 : c.rol === "tirador" ? 0.85 : 1.0;
-      u.volume = Math.min(1, settings.sfx * 0.95);
-      u.onend = () => radioClic(pan, false);
-      speechSynthesis.speak(u);
-    } catch (e) { radioClic(pan, false); }
+    let hablo = false;
+    if (vozOK && vozLista) {
+      try {
+        const u = new SpeechSynthesisUtterance(txt);
+        const v = vozDe(c); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = "es-ES";
+        u.rate = 1.12 + c.slot * 0.05;                     // cada compa con su timbre
+        u.pitch = c.rol === "miedoso" ? 1.3 : c.rol === "tirador" ? 0.8 : 1.0;
+        u.volume = Math.min(1, settings.sfx);
+        u.onend = () => radioClic(pan, false);
+        try { speechSynthesis.resume(); } catch (e) {}     // Chrome a veces se queda en pausa
+        speechSynthesis.speak(u);
+        hablo = true;
+      } catch (e) { hablo = false; }
+    }
+    if (!hablo) {                                          // sin voz del sistema: la radio de siempre
+      const ms = vozRadio(c, txt, pan) || 400;
+      setTimeout(() => radioClic(pan, false), ms);
+    }
   }
   let ultimaFrase = 0;
   function dice(c, txt, prio) {               // bocadillo corto encima del compa
@@ -2787,6 +2829,7 @@
 
   function startBtnAction() {
     initAudio(); if (actx && actx.state === "suspended") actx.resume();
+    despiertaVoz();                                   // el navegador solo deja hablar si arranca en un toque
     const go = () => { hideAllScreens(); playCinematic(startGame); };
     if (!tutSeen()) { tutThen = go; startScreen.classList.add("hidden"); tutScreen.classList.remove("hidden"); }
     else go();
@@ -2825,7 +2868,7 @@
     if (!weatherTimer) weatherLoop(); if (!thunderTimer) thunderLoop();
     flashMsg("Continúas en el Piso " + (floorIdx + 1) + ": " + FLOORS[floorIdx].name);
   }
-  document.getElementById("continueBtn").addEventListener("click", loadRun);
+  document.getElementById("continueBtn").addEventListener("click", () => { despiertaVoz(); loadRun(); });
   function descend() {
     running = false; floorIdx++;
     if (actx && rainGain) rainGain.gain.setTargetAtTime((weather.intensity * 0.5) * 0.12, actx.currentTime, 0.35); // baja la lluvia durante la transición
@@ -3088,6 +3131,8 @@
     requestAnimationFrame(frame);
   }
   document.getElementById("hud").style.display = "none";
+  addEventListener("pointerdown", despiertaVoz, { once: true });
+  addEventListener("keydown", despiertaVoz, { once: true });
   cargaTexturas();
   refreshBest(); refreshContinue(); buildFloor(true); requestAnimationFrame(frame);
 })();
